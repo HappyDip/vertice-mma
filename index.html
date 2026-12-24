@@ -812,6 +812,73 @@ for(let i=0;i<85;i++){
 const cage=Array.from({length:8},(_,i)=>[(i*2+1)*PI/8]).map(([a])=>[382*cos(a),0,382*sin(a)])
 function groundDecal(c,x,z,angle,draw){if(view([x,0,z])[2]<130)return;let L=(u,v)=>proj([x+u*cos(angle)-v*sin(angle),0,z+v*cos(angle)+u*sin(angle)]),p=L(0,0),h=L(1,0),v=L(0,-1)
  c.save();c.transform(h[0]-p[0],h[1]-p[1],v[0]-p[0],v[1]-p[1],...p);draw(c);c.restore()}
+// Cada painel é visível pelo lado interno, inclusive se estiver ao lado
+// dos atletas. Só as faces vistas por fora ficam entre a câmera e a luta.
+function drawFence(c,eyeX,eyeZ){
+ const near=50,up=cos(cam.s),tilt=sin(cam.s)
+ const posts=new Float32Array(8)
+ function screen(p){return [800+shakeX+p[0]*1500/p[2],450+shakeY-p[1]*1500/p[2]]}
+ function clip(p,q){return p[2]>=near?p:lerp(p,q,(near-p[2])/(q[2]-p[2]))}
+ function line(p,q){
+  if(max(p[2],q[2])<near)return
+  c.moveTo(...screen(clip(p,q)));c.lineTo(...screen(clip(q,p)))
+ }
+ for(let i=0;i<8;i++){
+  const next=(i+1)%8,A=cage[i],B=cage[next],m=lerp(A,B,.5)
+  const inside=((m[0]-eyeX)*m[0]+(m[2]-eyeZ)*m[2])/hypot(m[0],m[2])
+  if(inside<=0)continue
+  const a=view(A),b=view(B)
+  if(max(a[2],b[2])<near)continue
+  const opacity=clamp(inside/10)
+  posts[i]=max(posts[i],opacity);posts[next]=max(posts[next],opacity)
+  const F=(t,h)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)+h*up,mix(a[2],b[2],t)-h*tilt]
+  // Recorte no espaço da câmera antes da divisão pela profundidade.
+  const corners=[a,b,F(1,186),F(0,186)],face=[]
+  for(let j=0;j<4;j++){
+   const p=corners[j],q=corners[(j+1)%4]
+   if(p[2]>=near)face.push(screen(p))
+   if((p[2]<near)!==(q[2]<near))face.push(screen(p[2]<near?clip(p,q):clip(q,p)))
+  }
+  if(face.length<3||face.every(p=>p[0]<-28)||face.every(p=>p[0]>W+28))continue
+  c.save();c.globalAlpha=opacity
+  poly(c,face,'#05040824')
+  c.beginPath()
+  // As duas diagonais cobrem o painel até as quinas superiores.
+  for(let j=-19;j<32;j++)for(let dir of [1,-1]){
+   const x=j/31,y=x+.61,u=max(0,x),v=min(1,y)
+   if(u>=v)continue
+   line(F(dir>0?u:1-u,186*(u-x)/.61),F(dir>0?v:1-v,186*(v-x)/.61))
+  }
+  c.lineWidth=1.7;c.strokeStyle='#0c0a0cda';c.stroke()
+  c.lineWidth=.55;c.strokeStyle='#a0afc033';c.stroke()
+  for(let h of [6,185])for(let [dh,width,color] of [[0,26,'#0e0d12'],[2,17,'#24232a'],[5,2,'#65636a'],[-3,6,'#171518']]){
+   c.beginPath();line(F(0,h+dh),F(1,h+dh));c.strokeStyle=color;c.lineWidth=width;c.stroke()
+  }
+  if(min(a[2],b[2])-185*tilt>near){
+   const p=screen(F(.5,185)),q=screen(F(.53,185))
+   const scale=clamp((abs(screen(F(0,185))[0]-screen(F(1,185))[0])-66)/286)
+   if(scale>.25){
+    c.translate(...p);c.rotate(atan2(p[1]-q[1],p[0]-q[0]));c.scale(scale,scale)
+    label(c,'V É R T I C E    •    F I G H T    S E R I E S',0,0,11,'#bbc7d7','center',800,true)
+   }
+  }
+  c.restore()
+ }
+ // Um poste por vértice, compartilhado pelos dois painéis vizinhos.
+ for(let i=0;i<8;i++){
+  if(!posts[i])continue
+  const base=view(cage[i]),top=add(base,[0,193*up,-193*tilt])
+  if(base[2]<near)continue
+  const a=screen(base),b=screen(clip(top,base)),l=hypot(...sub2(b,a))
+  if(max(a[0],b[0])<-24||min(a[0],b[0])>W+24)continue
+  c.save();c.globalAlpha=posts[i];c.translate(...a);c.rotate(atan2(b[1]-a[1],b[0]-a[0]))
+  rect(c,0,-22,l,44,grad(c,0,-22,0,22,'#08080a','#17151b','#38343d','#171619','#0e0e13'))
+  const padColor=i%2?'#cf2636':'#3872bf'
+  rect(c,11,-22,5,44,padColor);rect(c,l-16,-22,5,44,padColor);rect(c,0,17,l,1,'#ffffff24');rect(c,0,-18,l,1,'#ffffff21')
+  if(l>290)for(let u of [.2,.8])emblem(c,l*u-16,-11,.39,padColor)
+  label(c,'VÉRTICE',l*.5,1,23,'#edf2fa','center',950,true,3);c.restore()
+ }
+}
 function stadium(){
  let c=bg,home=mode==='title';c.clearRect(0,0,W,H);drawBowl(c)
  function clipFloor(a){let poly=[];for(let i=0;i<a.length;i++){let p=a[i],q=a[(i+1)%a.length],r=view(p)[2],s=view(q)[2];if(r>=50)poly.push(proj(p));if((r<50)!=(s<50))poly.push(proj(lerp(p,q,(50-r)/(s-r))))}return poly}
@@ -830,29 +897,7 @@ function stadium(){
  for(let i=0;i<8;i++){let a=i*PI/4;groundDecal(c,273*cos(a),273*sin(a),a+PI/2,c=>{
  if(i%2){label(c,'//  PULSO',0,0,19,'#41485b','center',1000,true,-1)}else{label(c,'N O R T E',0,0,14,'#505966','center',950,true);rect(c,-44,10,88,2,'#555e6e')}})}
  c.restore()
- for(let i=0;i<8;i++){
- let A=cage[i],B=cage[(i+1)%8],mid=lerp(A,B,.5)
- const opacity=clamp((view(mid)[2]-cam.d+28)/70)*clamp((min(view(A)[2],view(B)[2])-115)/100)
- if(!opacity)continue
- c.save();c.globalAlpha=opacity
- let F=(t,h)=>proj(add(lerp(A,B,t),[0,h,0]))
- poly(c,[F(0,0),F(1,0),F(1,186),F(0,186)],'#0504081f')
- c.beginPath()
- for(let j=-22;j<33;j++)for(let dir of [1,-1]){
- let a=j/31,b=a+dir*.61;if(max(a,b)<=0||min(a,b)>=1)continue
- let u=clamp(a),v=clamp(b);c.moveTo(...F(u,186*(u-a)/(b-a)));c.lineTo(...F(v,186*(v-a)/(b-a)))}
- c.strokeStyle='#0e0b0cc7';c.lineWidth=1.7;c.stroke()
- for(let h of [6,185]){poly(c,[F(0,h),F(1,h)],'#0e0d12',26);poly(c,[F(0,h+2),F(1,h+2)],'#24232a',17);poly(c,[F(0,h+5),F(1,h+5)],'#65636a',2);poly(c,[F(0,h-3),F(1,h-3)],'#171518',6)}
- let p=F(.5,185),q=F(.53,185)
- c.save();c.translate(...p);let span=abs(F(0,185)[0]-F(1,185)[0]);c.scale(clamp((span-66)/286),clamp((span-66)/286));c.rotate(atan2(p[1]-q[1],p[0]-q[0]));label(c,'V É R T I C E    •    F I G H T    S E R I E S',0,0,11,'#bbc7d7','center',800,true);c.restore()
- for(let j of [0,1]){
- let a=F(j,0),b=F(j,193),l=hypot(...sub2(b,a))
- c.save();c.translate(...a);c.rotate(atan2(b[1]-a[1],b[0]-a[0]))
- rect(c,0,-22,l,44,grad(c,0,-22,0,22,'#08080a','#17151b','#38343d','#171619','#0e0e13'))
- let padColor=i%2?'#cf2636':'#3872bf';rect(c,11,-22,5,44,padColor);rect(c,l-16,-22,5,44,padColor);rect(c,0,17,l,1,'#ffffff24');rect(c,0,-18,l,1,'#ffffff21');for(let u of [.2,.8]){if(l>290)emblem(c,l*u-16,-11,.39,padColor)}
- label(c,'VÉRTICE',l*.5,1,23,'#edf2fa','center',950,true,3);c.restore()}
- c.restore()
- }
+ drawFence(c,eyeX,eyeZ)
  for(let f of fighters){if(home&&f.id===0)continue;let p=f.pose
  for(let j of [12,21]){
   const a=p[j],b=p[j+2],v=proj([a[0],0,a[2]]),w=proj([b[0],0,b[2]])
