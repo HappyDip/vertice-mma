@@ -2,34 +2,46 @@
 
 [Jogar no navegador](https://happydip.github.io/vertice-mma/)
 
-Protótipo de MMA 3D com câmera dinâmica, treino livre, luta contra a CPU e duelos online entre dois jogadores. Use um navegador de computador com WebGL, teclado ou gamepad.
+Jogo de MMA 3D para navegador de computador com WebGL, teclado ou gamepad. Treine contra um parceiro configurável, enfrente a CPU ou entre em um servidor com amigos.
 
 ## Multiplayer
 
-1. No menu principal, selecione **Multiplayer** e **Criar sala**. Envie o convite em uma conversa privada e mantenha a aba aberta.
-2. Quem recebe o link deve abri-lo, clicar em **Entrar na sala**, copiar a resposta e enviá-la de volta. Também é possível colar o link no campo de convite do jogo.
-3. O anfitrião cola a resposta e clica em **Confirmar e lutar**.
+1. Selecione **Multiplayer**, digite um apelido e escolha **Criar servidor**. O nome da sala é opcional.
+2. Seus amigos abrem o mesmo jogo e escolhem **Entrar** ao lado da sala. Se a sala acabou de ser criada, use **Atualizar**.
+3. Clique em **Desafiar** ao lado de alguém livre. A outra pessoa tem 30 segundos para aceitar. O desafiante joga de azul e controla a continuação do duelo.
+4. Clique em **Assistir** ao lado de uma luta. Esc volta ao lobby. Os espectadores recebem o estado da luta sem controlar os atletas. Para deixar um duelo, use a pausa e escolha **Voltar ao lobby**.
 
-O anfitrião joga de azul à esquerda. O convidado joga de vermelho à direita. O anfitrião controla o início do próximo round, a retomada e a revanche. Se a sala fechar, gere um novo convite.
+Cada sala tem dez vagas, incluindo o anfitrião e os espectadores. Várias duplas podem lutar ao mesmo tempo. Se o anfitrião sair, o participante mais antigo que ficou na sala tenta reassumir o servidor. O jogo reserva as vagas durante a reconexão. As lutas de quem saiu terminam. As demais podem continuar após uma breve interrupção. A sala desaparece quando todos saem.
 
-O GitHub Pages entrega o jogo. A simulação roda no navegador do anfitrião. Os dois navegadores trocam comandos e estado da partida por WebRTC. A descoberta de conexão usa STUN do Google. O convite e a resposta podem conter endereços de rede. Compartilhe os códigos apenas com seu adversário. A conexão direta pode falhar em redes restritas, pois não há retransmissão TURN.
+A lista suporta seis servidores públicos simultâneos nesta versão. Apelidos e nomes de sala são públicos e não têm autenticação. Evite dados pessoais. A página é entregue pelo GitHub Pages. O lobby roda no navegador do anfitrião e cada duelo no do desafiante. A descoberta e a conexão direta usam [PeerJS](https://peerjs.com/) 1.5.5, WebRTC e STUN do Google. Participantes podem ver endereços de rede. Redes restritas, suspensão de abas, quedas simultâneas ou indisponibilidade da sinalização podem impedir a conexão ou a troca de anfitrião. Não há servidor TURN dedicado.
 
-## Controles padrão
+## Comandos
 
-| Ação | Teclado |
+Abra **Controles** no menu ou na pausa e use as setas ou LB e RB para percorrer o guia. No Xbox, L e R são os analógicos e R3 é o clique no direito.
+
+| Em pé | Gamepad padrão |
 |---|---|
-| Mover | W A S D |
-| Jab, direto e gancho | J K L |
-| Chutes baixo, médio e alto | U I O |
-| Jab no corpo, joelho e cotovelo | N M P |
-| Guardas alta e baixa | G H |
-| Esquivar ou escapar | Espaço |
-| Clinch e queda | T F |
-| Abrir ajustes do treino | Tab |
-| Pausar | Esc |
+| Socos e chutes | X ou Y e A ou B |
+| Tronco | LT com o golpe |
+| Gancho ou overhand | LB e toque ou segure X ou Y |
+| Uppercut | RB + X ou Y |
+| Chute alto | LB + A ou B |
+| Guarda alta ou finta | RT |
+| Guarda baixa e defesa de queda | LT + RT |
+| Segurar chute | Ative a defesa baixa no impacto |
+| Movimento de cabeça, troca de base e provocação | R, R3 e direcional |
+| Passos curto, longo, pivô e esquiva | Toque L, LB + segure L, LB + R e LB + toque L |
+| Clinch | X + A |
+| Single leg ou double leg | LT + X + A ou LT + Y + B. Segure A ou B para a versão forte |
 
-No chão, golpeie com J ou K por cima e use Espaço para levantar. Por baixo, use G para bloquear e toque repetidamente em Espaço para escapar. Fora do duelo, pressione a tecla de apóstrofo para mudar os controles.
+No clinch, use A ou B para joelhos, LB para mirar alto, LB + X + A ou LB + Y + B para cotovelos. Com RB + X ou Y, toque para dar uppercut ou segure para avançar. RB + A ou B aplica rasteira ou projeção. LT + RB + X ou Y inicia finalização. Mantenha RT para resistir. Recue com L para sair.
 
-## Tecnologia
+No chão, L para cima levanta, à esquerda inicia finalização e à direita busca atacar por cima. R muda de posição. Use LB + R para transições avançadas ou LT + R para finalizar. RT com um analógico defende a transição. Durante os golpes por cima, quem está embaixo pode desviar com R lateral ou apoiar o braço com LB + R lateral. Por cima, use X ou Y para socos, LT para atingir o corpo, LB para ganchos e RT para cotovelos.
 
-Engine própria com JavaScript, WebGL e Canvas. Os personagens usam movimentos adaptados do Adobe Mixamo. O jogo está contido em index.html.
+**Teclado clássico** usa WASD, J K L para socos, U I O para chutes, N M P para tronco, joelho e cotovelo, G H para as guardas, T para clinch, F para queda e Espaço para esquivar ou escapar. Tab ou View ajusta o treino. Esc pausa.
+
+**F2 durante a luta** alterna para o teclado completo. J K U I representam X Y A B. Q E Z X representam LB RB LT RT. As setas controlam R, C troca a base e 1 a 4 provocam. Use WASD para L.
+
+As posições e finalizações são simplificadas. O jogo usa uma engine própria com WebGL e Canvas, movimentos adaptados do Adobe Mixamo e animações criadas no Blender.
+
+Fora dos duelos, pressione a tecla de apóstrofo para personalizar os controles.
