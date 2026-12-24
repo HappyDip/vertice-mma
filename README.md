@@ -2,7 +2,19 @@
 
 [Jogar no navegador](https://happydip.github.io/vertice-mma/)
 
-Jogo de MMA 3D para navegador de computador com WebGL, teclado ou gamepad. Treine contra um parceiro configurável, enfrente a CPU ou entre em um servidor com amigos.
+Jogo de MMA 3D para navegador com WebGL. Escolha **Computador** para teclado ou controle, ou **Celular** para jogar por toque. Para mudar, use **Trocar dispositivo** no menu.
+
+## Celular
+
+Jogue de preferência na horizontal. Você pode treinar, enfrentar a CPU ou entrar no multiplayer.
+
+- Segure uma seta para se mover. Deslize dela até uma guarda, Upper ou Cruzado para manter a direção. Também dá para usar vários dedos ao mesmo tempo.
+- Os quatro botões à direita dão socos e chutes. **E** indica o lado esquerdo e **D** o direito.
+- Segure **Guarda baixa** para proteger o tronco e as pernas. Com ela, os socos atingem o tronco.
+- Segure **Guarda alta** para proteger a cabeça. Os chutes atingem as pernas por padrão e o tronco com a guarda alta.
+- Quando um lutador usa o modo Celular, os dois lutam em pé, sem chute alto, clinch, quedas de luta agarrada ou golpes no chão. Assistir pelo celular não muda as regras de outros jogadores.
+
+Para entrar no mesmo lobby após uma atualização, todos devem recarregar o jogo.
 
 ## Dois jogadores no mesmo computador
 
