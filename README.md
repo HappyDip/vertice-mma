@@ -62,3 +62,7 @@ No chão, L para cima levanta, à esquerda inicia finalização e à direita bus
 As posições e finalizações são simplificadas. O jogo usa uma engine própria com WebGL e Canvas, movimentos adaptados do Adobe Mixamo e animações criadas no Blender.
 
 Fora dos duelos, pressione a tecla de apóstrofo para personalizar os controles.
+
+## Atletas e arena
+
+Caio Luz e Dante Reis são personagens fictícios. O jogo usa malhas articuladas e texturas de pele adaptadas de recursos CC0 do [MakeHuman](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md) e do pacote [Skins 02 de Mindfront](https://static.makehumancommunity.org/assets/assetpacks/skins02.html). Os materiais dos calções, o cabelo e as luvas são gerados pela engine. A arquibancada usa uma imagem original estática gerada por IA, com deslocamento conforme a câmera. O tatame, a grade e as sombras são desenhados durante a luta.
