@@ -4,6 +4,23 @@
 
 Jogo de MMA 3D para navegador de computador com WebGL, teclado ou gamepad. Treine contra um parceiro configurável, enfrente a CPU ou entre em um servidor com amigos.
 
+## Dois jogadores no mesmo computador
+
+Abra **2 jogadores locais**. A mesma câmera acompanha a dupla e o jogo funciona offline. Escolha um teclado compartilhado, um teclado para P1 e controle para P2 ou dois controles. Pressione um botão em cada controle para o navegador detectá-lo. Use Esc ou Menu para pausar. Em **Trocar dispositivos** você pode mudar de opção sem reiniciar o combate.
+
+| Teclado compartilhado | P1 azul | P2 vermelho |
+|---|---|---|
+| Mover | WASD | Setas |
+| Socos e chutes | F G e V B | J K e N M |
+| Guardas alta e baixa | X e Z + X | P e O + P |
+| LB, RB, LT, RT | Q E Z X | U I O P |
+| Analógico direito, esquerda, direita, cima e baixo | R T 1 2 | H L 8 9 |
+| Troca de base e provocação | 3 e 4 | 0 e 7 |
+| Clinch | F + V | J + N |
+| Queda em uma perna | Z + F + V | O + J + N |
+
+O teclado compartilhado tem teclas fixas. Alguns teclados limitam o número de teclas simultâneas. No modo com um teclado e um controle, P1 usa o teclado clássico ou o completo com F2.
+
 ## Multiplayer
 
 1. Selecione **Multiplayer**, digite um apelido e escolha **Criar servidor**. O nome da sala é opcional.
