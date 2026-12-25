@@ -6,9 +6,9 @@ Jogo de MMA 3D para navegador com WebGL. Escolha **Computador** para teclado ou 
 
 ## Celular
 
-Jogue de preferência na horizontal. Você pode treinar, enfrentar a CPU ou entrar no multiplayer.
+Ao escolher **Celular**, o jogo tenta abrir em tela cheia na horizontal. Para entrar ou sair, use **Tela cheia** no menu ou o ícone de quatro cantos ao lado da pausa. Se o navegador não oferecer essa função, a arena ocupa a área disponível. Gire o telefone para jogar na horizontal.
 
-- Segure uma seta para se mover. Deslize dela até uma guarda, Upper ou Cruzado para manter a direção. Também dá para usar vários dedos ao mesmo tempo.
+- Arraste o direcional circular para se mover, inclusive na diagonal. Deslize até uma guarda, Upper ou Cruzado para manter a direção. Também dá para usar vários dedos ao mesmo tempo.
 - Os quatro botões à direita dão socos e chutes. **E** indica o lado esquerdo e **D** o direito.
 - Segure **Guarda baixa** para proteger o tronco e as pernas. Com ela, os socos atingem o tronco.
 - Segure **Guarda alta** para proteger a cabeça. Os chutes atingem as pernas por padrão e o tronco com a guarda alta.

@@ -90,9 +90,16 @@ main{width:min(100vw,177.77778dvh);height:min(56.25vw,100dvh)}
 #mobilePanel small{color:var(--acid);text-transform:uppercase;font-weight:900;letter-spacing:.22em}
 #mobilePanel h2{font:italic 950 clamp(23px,6dvh,46px) Arial;text-transform:uppercase;margin:.25em auto}
 #mobilePanel nav{max-width:none}
-#fightPad{position:fixed;inset:0;touch-action:none;-webkit-touch-callout:none;--u:min(.49vw,1dvh,8px);--bottom:max(calc(4 * var(--u)),env(safe-area-inset-bottom));font-size:var(--u)}
+
+@media (orientation:landscape){
+ body:is(.phoneMode,.selecting) main{width:100vw;height:100dvh}
+}
+body.inArena main{width:100vw;height:100dvh;overflow:hidden}
+body>#fullView{position:fixed;right:var(--edge);top:calc(max(4dvh,env(safe-area-inset-top)) + 50px);border-radius:5px;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 14px;height:40px;font:bold 11px Arial;text-transform:uppercase;border:1px solid #ffffff42;background:#08101ec9;color:white;cursor:pointer}
+body>#fullView svg{width:18px;color:var(--acid)}
+#fightPad{position:fixed;padding-left:max(env(safe-area-inset-left),env(safe-area-inset-right));padding-top:env(safe-area-inset-top);inset:0;touch-action:none;-webkit-touch-callout:none;--u:min(.48vw,1.04dvh,7px);--bottom:max(calc(4 * var(--u)),env(safe-area-inset-bottom));font-size:var(--u)}
 #fightPad *{box-sizing:border-box;touch-action:none}
-#fightPad button{display:flex;flex-direction:column;gap:.33em;align-items:center;justify-content:center;font:bold 2.45em/1.04 Arial;color:#fff;background:linear-gradient(150deg,#23334bd9,#07101dea);border:1.5px solid #d8e7ff8c;box-shadow:inset 0 2px 0 #ffffff15,0 2px 6px #0005;padding:0}
+#fightPad button{display:flex;flex-direction:column;gap:.33em;align-items:center;justify-content:center;font:bold 2.45em/1.04 Arial;color:#fff;background:linear-gradient(155deg,#1524366e,#060e1d94);border:1.4px solid #eef6ff99;box-shadow:inset 0 1px 5px #ffffff15,0 1px 4px #0003;text-shadow:0 1px 3px #0009;padding:0}
 #fightPad button>*{pointer-events:none}
 #fightPad svg{width:1.75em;height:1.75em}
 #fightPad span{font-weight:900}
@@ -100,34 +107,37 @@ main{width:min(100vw,177.77778dvh);height:min(56.25vw,100dvh)}
 #leftPad{width:57em;height:53em;left:var(--edge)}
 #rightPad{width:49em;height:49em;right:var(--edge);bottom:calc(var(--bottom) + 1em)}
 #fightPad [data-key]{position:absolute}
-#leftPad button{border-radius:12%}
-#leftPad button:nth-child(-n+4){width:22%;height:23%;background:#0a1424cc}
-#leftPad button:nth-child(-n+4) svg{width:2.85em;height:2.85em}
-#leftPad [data-key=w]{top:16%;left:20%}
-#leftPad [data-key=s]{bottom:16%;left:20%}
-#leftPad [data-key=a]{left:0;top:38.5%}
-#leftPad [data-key=d]{left:40%;top:38.5%}
+#stick{position:absolute;left:0;top:19%;width:60%;aspect-ratio:1;border-radius:50%;border:1.5px solid #fff8;background:radial-gradient(#fff2 0 16%,#111c2e36 17% 57%,#080f203d 58%);box-shadow:inset 0 0 12px #07122148}
+#stick i{position:absolute;width:40%;height:40%;top:30%;left:30%;border-radius:100%;border:1px solid #fff9;background:linear-gradient(135deg,#fffe,#c2d2e894);box-shadow:0 2px 6px #0006;pointer-events:none;transition:transform 55ms linear}
+#stick button,#stick button.held{width:32%;height:32%;border-radius:50%;color:#ffffffad;box-shadow:none;border:none;background:none}
+#stick button.held svg{color:white}
+#stick button svg{width:1.65em;height:1.65em;filter:drop-shadow(0 1px 2px #0008)}
+#stick [data-key=w]{top:0;left:34%}
+#stick [data-key=s]{bottom:0;left:34%}
+#stick [data-key=a]{left:0;top:34%}
+#stick [data-key=d]{right:0;top:34%}
 [data-key=a] svg{transform:rotate(-90deg)}
 [data-key=d] svg{transform:rotate(90deg)}
 [data-key=s] svg{transform:rotate(180deg)}
-#leftPad button:is([data-key=g],[data-key=h]){right:0;width:36%;height:26%;border-radius:12px;border-color:#89cfff;flex-direction:row;letter-spacing:-.02em}
-#leftPad :is([data-key=g],[data-key=h]) svg{width:1.45em;color:#89cfff}
+#leftPad button:is([data-key=g],[data-key=h]){right:0;width:36%;height:26%;border-radius:4em;border-color:#fff8;flex-direction:row;letter-spacing:-.02em}
+#leftPad :is([data-key=g],[data-key=h]) svg{width:1.45em;color:#f4f9ff}
 [data-key=g]{top:23%}
 [data-key=h]{bottom:23%}
-#leftPad button:is([data-key=upper],[data-key=hook]){width:44%;height:21%;left:43%;border-radius:2em;font-style:italic;font-size:2.7em;letter-spacing:.012em}
+#leftPad button:is([data-key=upper],[data-key=hook]){width:39%;height:21%;left:47%;border-radius:2em;font-style:italic;font-size:2.7em;letter-spacing:.012em}
 [data-key=upper]{top:0}
 [data-key=hook]{bottom:0}
-#rightPad button{width:34%;height:34%;border-radius:50%;border:2px solid var(--accent);font-size:2.62em}
-#rightPad svg{color:var(--accent);width:2.15em;height:2.15em}
-#rightPad [data-key=jab]{left:33%;top:0;--accent:#7ec8ff}
-#rightPad [data-key=cross]{right:0;top:33%;--accent:#ff8380}
-#rightPad [data-key=lowL]{left:0;top:33%;--accent:#7ec8ff}
-#rightPad [data-key=low]{bottom:0;left:33%;--accent:#ff8380}
+#rightPad button{width:34%;height:34%;border-radius:50%;border:1.5px solid #ffffffad;font-size:2.62em}
+#rightPad svg{color:#fff;width:2.65em;height:2.65em;filter:drop-shadow(0 1px 2px #0006)}
+#rightPad span{font-size:.91em;letter-spacing:.04em;color:var(--accent)}
+#rightPad [data-key=jab]{left:33%;top:0;--accent:#c6e8ff}
+#rightPad [data-key=cross]{right:0;top:33%;--accent:#ffd1cb}
+#rightPad [data-key=lowL]{left:0;top:33%;--accent:#c6e8ff}
+#rightPad [data-key=low]{bottom:0;left:33%;--accent:#ffd1cb}
 #fightPad button.modified{background:#253918eb;border-color:var(--acid);--accent:var(--acid)}
 #fightPad button.held,#touchTools button:active{background:var(--acid);color:#060e18;border-color:white;box-shadow:0 0 18px #d3ff374f}
-#fightPad .held svg{color:#070e19}
+#fightPad .held :is(span,svg){color:#070e19}
 #touchTools{position:absolute;display:flex;gap:1.7em;bottom:var(--bottom);left:50%;transform:translateX(-50%)}
-#touchTools button{height:10em;min-width:10em;padding:0 2em;border-radius:5em;flex-direction:row;font-size:1em;background:#090f1dd4}
+#touchTools button{height:10em;min-width:10em;padding:0 2em;border-radius:5em;flex-direction:row;font-size:1em;background:#090f1d77}
 #touchTools button svg{width:5em;height:5em}
 #touchTools #touchLab,#fightPad.watching #touchPause{font-size:2.6em;height:3.85em;min-width:auto;padding:0 1em;gap:.6em;white-space:nowrap}
 #touchTools #touchLab svg{width:1.4em;height:1.4em;color:var(--acid)}
@@ -149,11 +159,9 @@ main{width:min(100vw,177.77778dvh);height:min(56.25vw,100dvh)}
  .deviceRow button{min-height:7.5dvh;justify-content:flex-start;padding-left:10%;font-size:clamp(14px,4vw,20px)}
  #mobileMenu{max-width:none;gap:1dvh}
  #mobileMenu button{height:6.8dvh;font-size:clamp(14px,4vw,20px)}
- #fightPad{--u:min(.91vw,.62dvh);--edge:1vw;--bottom:max(3dvh,env(safe-area-inset-bottom));background:linear-gradient(transparent 54%,#111e32 100%)}
- .inArena main{top:env(safe-area-inset-top)!important;width:100vw;height:calc(var(--zoom)*56.25vw);overflow:hidden}
- .inArena main canvas{width:calc(var(--zoom)*100%);left:50%;transform:translateX(-50%)}
- #fightPad:not(.watching):before{content:"Gire o celular para ver a arena na horizontal";font-weight:700;letter-spacing:.02em;color:#aec0db;position:absolute;bottom:calc(var(--bottom) + 21em);font-size:3.55em;width:100%;text-align:center}
- .inArena #fightPad{background:linear-gradient(transparent 45%,#07101b 60%,#16243a 100%)}
+ #fightPad{--u:min(.91vw,.62dvh);--edge:1vw;--bottom:max(3dvh,env(safe-area-inset-bottom))}
+ body>#fullView{right:auto;left:var(--edge);top:max(4dvh,env(safe-area-inset-top))}
+ #fightPad{background:linear-gradient(transparent 52%,#040b1680)}
  #leftPad,#rightPad{bottom:calc(var(--bottom) + 16em)}
  #touchTools{bottom:var(--bottom)}
 }
@@ -161,6 +169,10 @@ main{width:min(100vw,177.77778dvh);height:min(56.25vw,100dvh)}
  #opening{--size:1.55dvh}
  #mobileMenu{grid-template-columns:1fr 1fr;max-width:none;width:53vw}
  #mobileMenu button{height:14dvh}
+ #fightPad{--u:min(.48vw,1.22dvh,3.75px)}
+ #touchTools button{min-height:32px;min-width:32px}
+ #mobilePanel>div{box-sizing:border-box;max-height:98dvh;overflow-y:auto}
+ #mobilePanel nav{grid-template-columns:1fr 1fr}
 }
 </style><main><canvas id=bowl width=1600 height=900></canvas><canvas id=arena width=1600 height=900></canvas><canvas id=mesh width=1600 height=900></canvas><canvas id=ui width=1600 height=900></canvas><p hidden id=error>O WebGL não está disponível. Abra o jogo em um navegador com aceleração gráfica.</p></main><dialog aria-labelledby="heading" tabindex="-1" id="settings"></dialog><script>/* Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
@@ -205,12 +217,12 @@ if(!gl){$('#error').hidden=false;throw Error('WebGL indisponível')}
 const PI=Math.PI,TAU=PI*2,{sin,cos,min,max,abs,sqrt,hypot,atan2}=Math,clamp=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,t)=>a+(b-a)*t,add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],lerp=(a,b,t)=>add(a,mul(sub(b,a),t)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(hypot(...a)||1)),Y=[0,1,0],X=[1,0,0],Z=[0,0,1]
 let cam={x:0,z:0,a:0,y:85,d:485,s:.20},shakeX=0,shakeY=0
 function view([x,y,z]){x-=cam.x;z-=cam.z;y-=cam.y;let w=z*cos(cam.a)-x*sin(cam.a);return [x*cos(cam.a)+z*sin(cam.a),y*cos(cam.s)+w*sin(cam.s),cam.d+w*cos(cam.s)-y*sin(cam.s)]}
-function proj(p){let [x,y,z]=view(p);return [800+shakeX+x*1500/z,450+shakeY-y*1500/z]}
+function proj(p){let [x,y,z]=view(p);return [W/2+shakeX+x*1500/z,450+shakeY-y*1500/z]}
 const program=gl.createProgram()
 function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(program,sh)}
-shader(gl.VERTEX_SHADER,`attribute vec3 pos,nor,col;attribute float gloss;uniform vec4 camera,turn;uniform vec2 shake;varying vec3 normal,color;varying float shine;
+shader(gl.VERTEX_SHADER,`attribute vec3 pos,nor,col;attribute float gloss;uniform vec4 camera,turn;uniform vec3 shake;varying vec3 normal,color;varying float shine;
 void main(){vec3 v=pos-camera.xyz;float x=dot(v.xz,turn.xy),z=dot(v.xz,vec2(-turn.y,turn.x));float d=camera.w+z*turn.z-v.y*turn.w;
-gl_Position=vec4(x*1.875+shake.x*d,(v.y*turn.z+z*turn.w)*3.333333+shake.y*d,d-100.,d);
+gl_Position=vec4(x*shake.z+shake.x*d,(v.y*turn.z+z*turn.w)*3.333333+shake.y*d,d-100.,d);
 normal=vec3(dot(nor.xz,turn.xy),nor.y,dot(nor.xz,vec2(-turn.y,turn.x)));color=col;shine=gloss;}`)
 shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 normal,color;varying float shine;
 void main(){vec3 n=normalize(normal);float l=dot(n,normalize(vec3(-.43,.87,-.52)));float r=dot(n,normalize(vec3(.75,.68,.36)));float rim=pow(1.-abs(n.z),3.);float hi=pow(max(0.,dot(n,normalize(vec3(-.33,.56,-.9)))),19.);
@@ -221,7 +233,7 @@ let store=new Float32Array(2400000),idx=0,buffer=gl.createBuffer();gl.bindBuffer
 function bindDetails(){for(let [i,key] of ['pos','nor','col','gloss'].entries()){let a=gl.getAttribLocation(program,key);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i===3?1:3,gl.FLOAT,false,40,i*12)}}
 function vertex(v,n,c){for(let a of [v,n,c]){store[idx++]=a[0];store[idx++]=a[1];store[idx++]=a[2]}store[idx++]=c[3]??.65}
 function draw3d(){gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawAthletes()
-gl.uniform4f(gl.getUniformLocation(program,'camera'),cam.x,cam.y,cam.z,cam.d);gl.uniform4f(gl.getUniformLocation(program,'turn'),cos(cam.a),sin(cam.a),cos(cam.s),sin(cam.s));gl.uniform2f(gl.getUniformLocation(program,'shake'),shakeX/800,-shakeY/450)
+gl.uniform4f(gl.getUniformLocation(program,'camera'),cam.x,cam.y,cam.z,cam.d);gl.uniform4f(gl.getUniformLocation(program,'turn'),cos(cam.a),sin(cam.a),cos(cam.s),sin(cam.s));gl.uniform3f(gl.getUniformLocation(program,'shake'),2*shakeX/W,-shakeY/450,3000/W)
 gl.bufferData(gl.ARRAY_BUFFER,store.subarray(0,idx),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,idx/10);idx=0}
 const circleCache={}
 function lathe(a,b,rings,col,axis=Z,N=12){
@@ -249,7 +261,7 @@ attribute vec3 rest,nrm;
 attribute vec2 uv;
 attribute vec4 bone,weight;
 uniform vec4 joint[45],camera,turn;
-uniform vec2 shake;
+uniform vec3 shake;
 varying vec3 N,ref,world;
 varying vec2 tex;
 void main(){
@@ -265,7 +277,7 @@ void main(){
  N=vec3(dot(n.xz,turn.xy),n.y,dot(n.xz,vec2(-turn.y,turn.x)));
  vec3 v=world-camera.xyz;
  float x=dot(v.xz,turn.xy),z=dot(v.xz,vec2(-turn.y,turn.x)),d=camera.w+z*turn.z-v.y*turn.w;
- gl_Position=vec4(x*1.875+shake.x*d,(v.y*turn.z+z*turn.w)*3.333333+shake.y*d,d-100.,d);
+ gl_Position=vec4(x*shake.z+shake.x*d,(v.y*turn.z+z*turn.w)*3.333333+shake.y*d,d-100.,d);
 }`)
 bodyShader(gl.FRAGMENT_SHADER,`
 precision highp float;
@@ -420,7 +432,7 @@ function glove(b,c,d,elbowAxis,s,id){
 }
 function drawAthletes(){
  gl.useProgram(bodyProgram)
- gl.uniform4f(loc.camera,cam.x,cam.y,cam.z,cam.d);gl.uniform4f(loc.turn,cos(cam.a),sin(cam.a),cos(cam.s),sin(cam.s));gl.uniform2f(loc.shake,shakeX/800,-shakeY/450)
+ gl.uniform4f(loc.camera,cam.x,cam.y,cam.z,cam.d);gl.uniform4f(loc.turn,cos(cam.a),sin(cam.a),cos(cam.s),sin(cam.s));gl.uniform3f(loc.shake,2*shakeX/W,-shakeY/450,3000/W)
  gl.uniform1i(loc.skinMap,0);gl.uniform1i(loc.detailMap,1)
  for(let i=0;i<5;i++)gl.enableVertexAttribArray(i)
  for(let a of athletes){
@@ -904,7 +916,8 @@ function groundPose(p,g,f,top){
  }
 }
 
-const W=1600,H=900,acid='#d3ff37',blue='#49afff',red='#ff4949',fog='#c2cdda',dark='#0a0d14'
+let W=1600
+const H=900,acid='#d3ff37',blue='#49afff',red='#ff4949',fog='#c2cdda',dark='#0a0d14'
 function rect(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
 function poly(c,p,fill,l=0){c.beginPath();for(let v of p)c.lineTo(...v);if(l){c.strokeStyle=fill;c.lineWidth=l;c.stroke()}else{c.closePath();c.fillStyle=fill;c.fill()}}
 function label(c,t,x,y,size,col='white',align='left',weight=800,italic=false,track=0){
@@ -936,7 +949,7 @@ function groundDecal(c,x,z,angle,draw){if(view([x,0,z])[2]<130)return;let L=(u,v
 function drawFence(c,eyeX,eyeZ){
  const near=50,up=cos(cam.s),tilt=sin(cam.s)
  const posts=new Float32Array(8)
- function screen(p){return [800+shakeX+p[0]*1500/p[2],450+shakeY-p[1]*1500/p[2]]}
+ function screen(p){return [W/2+shakeX+p[0]*1500/p[2],450+shakeY-p[1]*1500/p[2]]}
  function clip(p,q){return p[2]>=near?p:lerp(p,q,(near-p[2])/(q[2]-p[2]))}
  function line(p,q){
   if(max(p[2],q[2])<near)return
@@ -1033,10 +1046,10 @@ function camera(dt){
  if(p){x=p.ox;z=p.oz}
  let d=clamp(440+max(0,dist()-110)*1.12,458,1020),u=1-Math.exp(-dt*5)
  if(t){cam={x:-10,z:5,y:122,d:247,a:-.66+sin(tick*.3)*.045,s:.045};return}
- if(mobile&&phoneZoom>1)d=max(d,(dist()+118)*phoneZoom)
+ if(mobile)d=max(d,(dist()+116)*1600/W)
  let g=p?clamp((p.t-.55)*1.3):0
  cam.x=mix(cam.x,x,u);cam.z=mix(cam.z,z,u);cam.y=mix(cam.y,mix(85,55,g),u)
- cam.d=mix(cam.d,mix(d,353,g),u);cam.s=mix(cam.s,mix(.194,.55,g),u)
+ cam.d=mix(cam.d,mix(d,353,g),u);if(mobile&&!p)cam.d=max(cam.d,(dist()+84)*1550/W);cam.s=mix(cam.s,mix(.194,.55,g),u)
  let yaw=ang-.175+.09*sin(tick*.44);cam.a+=atan2(sin(yaw-cam.a),cos(yaw-cam.a))*u*.71
 }
 
@@ -1055,7 +1068,7 @@ const drawBowl=(()=>{
  attribute vec3 pos,data;
  attribute vec4 motion;
  uniform vec4 cam,rot;
- uniform vec2 shift;
+ uniform vec3 shift;
  uniform float time,cheer;
  varying vec3 uv;
  void main(){
@@ -1080,7 +1093,7 @@ const drawBowl=(()=>{
   vec3 v=p-cam.xyz;
   float x=dot(v.xz,rot.xy),z=dot(v.xz,vec2(-rot.y,rot.x));
   float d=cam.w+z*rot.z-v.y*rot.w;
-  gl_Position=vec4(1.875*x+shift.x*d,3.333333*(v.y*rot.z+z*rot.w)+shift.y*d,d-100.,d);
+  gl_Position=vec4(shift.z*x+shift.x*d,3.333333*(v.y*rot.z+z*rot.w)+shift.y*d,d-100.,d);
  }`)
  compile(g.FRAGMENT_SHADER,`
  precision highp float;
@@ -1207,7 +1220,8 @@ const drawBowl=(()=>{
   g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
   g.uniform4f(camera,cam.x,cam.y,cam.z,cam.d)
   g.uniform4f(angles,cos(cam.a),sin(cam.a),cos(cam.s),sin(cam.s))
-  g.uniform2f(shift,shakeX/800,-shakeY/450)
+  g.viewport(0,0,g.canvas.width,g.canvas.height)
+  g.uniform3f(shift,2*shakeX/W,-shakeY/450,3000/W)
   g.uniform1f(time,tick);g.uniform1f(cheer,reaction)
   g.drawArrays(g.TRIANGLES,seatStart,end-seatStart)
   g.enable(g.CULL_FACE)
@@ -1320,7 +1334,7 @@ function panel(){
  }else button(532,616,536,70,online?'VOLTAR AO LOBBY':'MENU PRINCIPAL',online?leaveFight:toTitle,2)
 }
 function draw(dt){
- camera(dt);shakeX=rand(-shake,shake);shakeY=rand(-shake,shake)
+ camera(dt);shakeX=rand(-shake,shake);shakeY=rand(-shake,shake)+phoneLift
  let home=mode==='title'
  for(let f of fighters){
  if(home&&f.id===0)continue
@@ -1328,7 +1342,7 @@ function draw(dt){
  }
  stadium();draw3d()
  c.clearRect(0,0,W,H)
- let v=c.createRadialGradient(800,421,356,800,421,950);v.addColorStop(0,'#02061500');v.addColorStop(1,'#020615a6');box(0,0,W,H,v)
+ let v=c.createRadialGradient(W/2,421,356,W/2,421,max(950,W*.62));v.addColorStop(0,'#02061500');v.addColorStop(1,'#020615a6');box(0,0,W,H,v)
  for(let e of hitFX){let p=proj(e.p);box(...p,3,3,'#ffffffc9')}
  if(flash>0){c.save();c.globalAlpha=flash;box(0,0,W,H,'#ffdeb4');c.restore()}
  hot=[];if(home)title();else hud()
@@ -2128,6 +2142,8 @@ let platform='',mobile=false
 const standingDuel=()=>online?!!room?.standing:mobile
 const touchKeys=new Set(),contacts=new Map()
 const symbols={
+ expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+ collapse:'<path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>',
  pc:'<rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4m-5 0h10"/>',
  phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/>',
  guard:'<path d="M12 2 3.5 5v6Q4 18 12 22q8-4 8.5-11V5Z"/><path d="M12 6v11"/>',
@@ -2170,8 +2186,9 @@ document.body.insertAdjacentHTML('beforeend',`
  </div>
 </section>
 <button id="changeDevice" hidden>${icon('swap')} Trocar dispositivo</button>
+<button id="fullView" hidden></button>
 <section id="fightPad" hidden>
- <div id="leftPad">${controls.slice(0,8).map(controlMarkup).join('')}</div>
+ <div id="leftPad"><div id="stick">${controls.slice(0,4).map(controlMarkup).join('')}<i></i></div>${controls.slice(4,8).map(controlMarkup).join('')}</div>
  <div id="rightPad">${controls.slice(8).map(controlMarkup).join('')}</div>
  <div id="touchTools">
   <button id="touchLab">${icon('adjust')} Treino</button>
@@ -2208,8 +2225,8 @@ function choosePlatform(value){
  else document.activeElement?.blur()
 }
 $('#computer').onclick=()=>choosePlatform('computer')
-$('#mobile').onclick=()=>choosePlatform('mobile')
-$('#changeDevice').onclick=()=>choosePlatform('')
+$('#mobile').onclick=()=>{choosePlatform('mobile');toggleView(true)}
+$('#changeDevice').onclick=()=>{choosePlatform('');toggleView(false)}
 $('#vsCpu').onclick=()=>begin(false)
 $('#practice').onclick=()=>begin(true)
 $('#onlineMenu').onclick=()=>lobby()
@@ -2222,7 +2239,7 @@ function phoneHelp(){
  dialog.querySelector('.kicker').textContent='VÉRTICE   /   CELULAR'
  dialog.insertAdjacentHTML('beforeend',`<h1 id="heading">Controles</h1>
  <dl>
- <dt>Movimento</dt><dd>Segure as setas. Você pode deslizar até uma guarda, Upper ou Cruzado sem soltar a direção.</dd>
+ <dt>Movimento</dt><dd>Arraste o direcional ou segure uma seta. Você pode deslizar até uma guarda, Upper ou Cruzado sem soltar a direção.</dd>
  <dt>Socos</dt><dd>Toque em Soco E ou Soco D para usar a mão esquerda ou direita. Upper e Cruzado ficam junto às setas.</dd>
  <dt>Guarda baixa</dt><dd>Segure para defender o corpo e as pernas. Enquanto segura, os socos vão ao tronco.</dd>
  <dt>Guarda alta</dt><dd>Segure para proteger a cabeça. Com ela, o chute vai ao tronco. Solte para chutar as pernas.</dd>
@@ -2247,18 +2264,64 @@ function phonePanel(){
  }
  addChoice(online?'Voltar ao lobby':'Menu principal',online?leaveFight:toTitle)
 }
-let phoneZoom=1
+const viewButton=$('#fullView'),root=document.documentElement
+const fullElement=()=>document.fullscreenElement||document.webkitFullscreenElement
+const canExpand=()=>!!(document.fullscreenEnabled&&root.requestFullscreen||document.webkitFullscreenEnabled&&root.webkitRequestFullscreen)
+function updateViewButton(){
+ const live=mode==='fight',full=!!fullElement()
+ viewButton.hidden=!mobile||dialog.open||(!live&&mode!=='title')||(!full&&!canExpand())
+ const holder=live?$('#touchTools'):document.body
+ if(viewButton.parentElement!==holder)holder.append(viewButton)
+ const caption=full?'Sair da tela cheia':'Tela cheia'
+ viewButton.setAttribute('aria-label',caption)
+ viewButton.title=caption
+ viewButton.innerHTML=icon(full?'collapse':'expand')+(live?'':'<span>'+caption+'</span>')
+}
+async function toggleView(enter){
+ try{
+  if(enter&&!fullElement()&&canExpand()){
+   if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'})
+   else await root.webkitRequestFullscreen()
+  }else if(!enter&&fullElement()){
+   if(document.exitFullscreen)await document.exitFullscreen()
+   else await document.webkitExitFullscreen()
+  }
+ }catch{
+  // A arena continua usando toda a área que o navegador oferecer.
+ }finally{updateViewButton()}
+}
+viewButton.onclick=()=>toggleView(!fullElement())
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{
+ clearTouch();updateViewButton();sizePhone()
+ if(fullElement()&&mobile)screen.orientation?.lock?.('landscape').catch(()=>{})
+})
+
+// As quatro camadas usam a mesma projeção. A altura lógica continua em 900
+// e a largura acompanha a tela, com um limite de pixels para a GPU.
+let phoneLift=0,hudScale=1,hudInset=0,hudTop=0
 function sizePhone(){
- const portrait=mobile&&innerHeight>innerWidth
- phoneZoom=portrait?clamp(innerHeight/innerWidth*.94,1,1.86):1
- document.body.style.setProperty('--zoom',String(phoneZoom))
+ const wide=innerWidth>innerHeight,arena=mobile&&mode!=='title'
+ const flex=arena||((!platform||mobile)&&wide)
+ W=flex?H*innerWidth/Math.max(1,innerHeight):1600
+ phoneLift=arena?-clamp((1.35-innerWidth/innerHeight)*.22,0,.18)*H:0
+ const resolution=flex?min(1.85,Math.sqrt(1900000/(W*H))):1
+ const w=Math.round(W*resolution),h=Math.round(H*resolution)
+ for(const canvas of document.querySelectorAll('main canvas')){
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ }
+ for(const layer of [ctx,bg])layer.setTransform(w/W,0,0,h/H,0,0)
+ const insets=getComputedStyle($('#fightPad'))
+ hudInset=arena?(parseFloat(insets.paddingLeft)||0)*H/innerHeight:0
+ hudTop=arena?(parseFloat(insets.paddingTop)||0)*H/innerHeight:0
+ hudScale=clamp((W-hudInset*2)/1550,.15,1.18)
 }
 addEventListener('resize',sizePhone)
 function touchHud(){
- const width=W/phoneZoom,bar=(width-222)/2,small=phoneZoom>1.25
- const font=small?19:20
- c.save();c.translate((W-width)/2,0)
- box(0,0,width,211,grad(c,0,0,0,211,'#040914fc','#070c19eb','#05081300'))
+ const width=(W-2*hudInset)/hudScale,bar=(width-222)/2
+ const font=21
+ c.save();c.translate(hudInset,hudTop);c.scale(hudScale,hudScale)
+
+ box(-hudInset/hudScale,-hudTop/hudScale,W/hudScale,211+hudTop/hudScale,grad(c,0,0,0,211,'#040914fc','#070c19eb','#05081300'))
  for(let f of fighters){
   const x=f.id?width-26:26,s=f.id?-1:1,color=f.id?red:blue,align=f.id?'right':'left'
   const me=online!=='watch'&&f.id===(online==='guest'?1:0)
@@ -2287,8 +2350,8 @@ function touchHud(){
  box(mid-60,117,120,3,acid)
  if(noticeT>0&&mode==='fight'){
   const w=max(180,banner.length*14+24)
-  box(mid-w/2,small?187:141,w,38,'#080e19ef')
-  txt(banner,mid,small?207:161,21,acid,'center',950,true)
+  box(mid-w/2,141,w,38,'#080e19ef')
+  txt(banner,mid,161,21,acid,'center',950,true)
  }
  c.restore()
 }
@@ -2302,7 +2365,7 @@ function syncTouchUI(){
  $('#mobileMenu').hidden=!mobile
  $('#changeDevice').hidden=!platform||!home
  document.body.classList.toggle('inArena',mobile&&!home&&mode!=='title')
- sizePhone()
+ sizePhone();updateViewButton()
  if(!canTouch())clearTouch()
  fightPad.hidden=!mobile||mode!=='fight'||dialog.open
  fightPad.classList.toggle('watching',online==='watch')
@@ -2320,11 +2383,14 @@ function syncTouches(){
  const lit=new Set()
  let guardKey=''
  for(const {dir,key} of contacts.values()){
-  if(dir){touchKeys.add(dir);lit.add(dir)}
+  for(const direction of dir||''){touchKeys.add(direction);lit.add(direction)}
   if(key)lit.add(key)
   if(isGuard(key))guardKey=key
  }
  if(guardKey)touchKeys.add(guardKey)
+ const dx=Number(lit.has('d'))-Number(lit.has('a')),dy=Number(lit.has('s'))-Number(lit.has('w'))
+ const travel=67/max(1,hypot(dx,dy))
+ $('#stick i').style.transform='translate('+dx*travel+'%,'+dy*travel+'%)'
  for(const button of padTargets){
   const k=button.dataset.key
   button.classList.toggle('held',lit.has(k))
@@ -2342,7 +2408,7 @@ function touchStrike(k){
 function changeContact(id,k){
  const old=contacts.get(id)
  if(old&&old.key===k)return
- const dir=isDirection(k)?k:isModifier(k)||!k?old?.dir:''
+ const dir=isModifier(k)?old?.dir:''
  contacts.set(id,{dir,key:k})
  syncTouches()
  if(k&&!isDirection(k)&&!isGuard(k))touchStrike(k)
@@ -2350,23 +2416,39 @@ function changeContact(id,k){
 function releaseTouch(e){
  if(contacts.delete(e.pointerId))syncTouches()
 }
+function moveStick(e){
+ const r=$('#stick').getBoundingClientRect(),x=2*(e.clientX-r.left)/r.width-1,y=2*(e.clientY-r.top)/r.height-1
+ const radius=hypot(x,y)
+ let dir=''
+ if(radius>.19){
+  if(abs(x)>.4*radius)dir+=x<0?'a':'d'
+  if(abs(y)>.4*radius)dir+=y<0?'w':'s'
+ }
+ const old=contacts.get(e.pointerId)
+ if(old?.key===''&&old.dir===dir)return
+ contacts.set(e.pointerId,{dir,key:''})
+ syncTouches()
+}
 fightPad.addEventListener('pointerdown',e=>{
- const button=e.target.closest('[data-key]')
- if(!button||!canTouch()||e.button!==0)return
+ const button=e.target.closest('[data-key]'),stick=e.target.closest('#stick')
+ if(!(button||stick)||!canTouch()||e.button!==0)return
  e.preventDefault()
  fightPad.setPointerCapture(e.pointerId)
- changeContact(e.pointerId,button.dataset.key)
+ if(stick)moveStick(e)
+ else changeContact(e.pointerId,button.dataset.key)
 })
 fightPad.addEventListener('pointermove',e=>{
  const touch=contacts.get(e.pointerId)
  if(!touch||!canTouch())return
- const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-key]')
+ const target=document.elementFromPoint(e.clientX,e.clientY)
+ if(touch.key&&!isModifier(touch.key))return
+ if(target?.closest('#stick'))return moveStick(e)
+ const hit=target?.closest('[data-key]')
  if(hit&&fightPad.contains(hit)){
   const key=hit.dataset.key
-  if((isDirection(key)||isModifier(key))&&(!touch.key||isDirection(touch.key)||isModifier(touch.key)))changeContact(e.pointerId,key)
- }else if(!e.target||!$('#leftPad').contains(document.elementFromPoint(e.clientX,e.clientY))){
-  if(touch.dir||isModifier(touch.key))releaseTouch(e)
- }
+  if(isModifier(key))changeContact(e.pointerId,key)
+ }else if(!touch.key)moveStick(e)
+ else if(!$('#leftPad').contains(target))releaseTouch(e)
 })
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])fightPad.addEventListener(ev,releaseTouch)
 fightPad.addEventListener('contextmenu',e=>e.preventDefault())
@@ -2458,7 +2540,7 @@ function frame(now){
  if((!online||online==='host')&&!help&&!localSetup&&!['pause','rest','result'].includes(mode)){
  if(freeze>0)freeze-=dt;else{acc+=dt*(slow>0?.63:1);while(acc>=1/90){step(1/90);acc-=1/90}}
  }
- draw(dt);syncTouchUI();requestAnimationFrame(frame)
+ syncTouchUI();draw(dt);requestAnimationFrame(frame)
 }
 toTitle();choosePlatform("");frame(last)
 
