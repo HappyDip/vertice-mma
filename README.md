@@ -4,6 +4,20 @@
 
 Jogo de MMA 3D para navegador com WebGL. Escolha **Computador** para teclado ou controle, ou **Celular** para jogar por toque. Para mudar, use **Trocar dispositivo** no menu.
 
+## Estamina e guarda
+
+Com pouca estamina, os golpes ficam mais lentos e bloquear o mesmo ataque custa mais fôlego. Se o bloqueio esgotar a barra, a guarda quebra e o lutador fica sem poder bloquear por 0,72 segundo. Aproveite esse intervalo para encaixar o próximo golpe.
+
+Após a pausa de recuperação de cada ação, as guardas alta e baixa multiplicam a recuperação por 1,5. O aviso **FÔLEGO ×1,5** indica quando o bônus está ativo. Se o tronco estiver machucado, a recuperação diminui com ou sem guarda.
+
+| Saúde do tronco | Sem guarda | Com guarda |
+|---|---|---|
+| 100% | 20 pontos/s | 30 pontos/s |
+| 50% | 14 pontos/s | 21 pontos/s |
+| 10% | 9,2 pontos/s | 13,8 pontos/s |
+
+Para sentir a diferença no treino, desative a estamina infinita.
+
 ## Celular
 
 Ao escolher **Celular**, o jogo tenta abrir em tela cheia na horizontal. Para entrar ou sair, use **Tela cheia** no menu ou o ícone de quatro cantos ao lado da pausa. Se o navegador não oferecer essa função, a arena ocupa a área disponível. Gire o telefone para jogar na horizontal.
