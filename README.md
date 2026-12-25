@@ -4,6 +4,12 @@
 
 Jogo de MMA 3D para navegador com WebGL. Escolha **Computador** para teclado ou controle, ou **Celular** para jogar por toque. Para mudar, use **Trocar dispositivo** no menu.
 
+## Impactos e quedas
+
+A reação depende do lado, do tipo e da força do golpe. Ganchos giram a cabeça e uppercuts levantam o queixo. Chutes baixos deslocam a perna da frente. Golpes nas costelas fazem o lutador se curvar para o lado atingido. As costelas usam a barra do tronco, e a coxa usa a das pernas.
+
+Quando a guarda quebra, os braços se abrem. Um knockdown pode levar o lutador ao joelho ou ao chão, com retorno à base. Em caso de nocaute ou nocaute técnico, ele permanece caído.
+
 ## Estamina e guarda
 
 Com pouca estamina, os golpes ficam mais lentos e bloquear o mesmo ataque custa mais fôlego. Se o bloqueio esgotar a barra, a guarda quebra e o lutador fica sem poder bloquear por 0,72 segundo. Aproveite esse intervalo para encaixar o próximo golpe.
